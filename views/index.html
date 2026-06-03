@@ -3,53 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CloudApp</title>
+    <title>TechCloud App</title>
 
     <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body{
             font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            text-align: center;
-            padding-top: 60px;
+            background: #eef5ff;
+        }
+
+        /* MENÚ */
+        nav{
+            background: #1e3a8a;
+            padding: 15px;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover{
+            color: #ffd700;
         }
 
         .contenedor{
+            width: 80%;
+            margin: 30px auto;
             background: white;
-            width: 60%;
-            margin: auto;
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
         }
 
         h1{
-            color: #0077cc;
+            color: #1e3a8a;
+            margin-bottom: 15px;
         }
 
         p{
+            margin: 10px 0;
             font-size: 18px;
+        }
+
+        img{
+            width: 250px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        /* FORMULARIO */
+        form{
+            margin-top: 20px;
+        }
+
+        input{
+            padding: 10px;
+            width: 250px;
+            margin: 5px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover{
+            background: #2563eb;
+        }
+
+        /* TABLA */
+        table{
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        table, th, td{
+            border: 1px solid #ccc;
+        }
+
+        th{
+            background: #1e3a8a;
+            color: white;
+        }
+
+        th, td{
+            padding: 12px;
+        }
+
+        #fecha{
+            margin-top: 20px;
+            font-weight: bold;
+            color: #dc2626;
         }
     </style>
 </head>
 <body>
 
+    <!-- MENÚ -->
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Servicios</a>
+        <a href="#">Clientes</a>
+        <a href="#">Contacto</a>
+    </nav>
+
     <div class="contenedor">
-        <h1>Aplicación en la Nube ☁️</h1>
 
-        <p><strong>Estudiante:</strong> Juan Pérez</p>
+        <h1>🚀 TechCloud App</h1>
 
-        <p>La aplicación está alojada en la nube correctamente.</p>
+        <p><strong>Estudiante:</strong> Yepes</p>
 
-        <p>Servidor funcionando 24/7 desde internet.</p>
+        <p>Bienvenido a nuestra aplicación alojada en la nube.</p>
 
+        <p>Acceso disponible desde cualquier lugar del mundo 24/7.</p>
+
+        <!-- IMAGEN -->
+        <img src="https://cdn-icons-png.flaticon.com/512/4144/4144519.png" alt="Cloud Computing">
+
+        <!-- FORMULARIO -->
+        <h2>Formulario de Registro</h2>
+
+        <form>
+            <input type="text" placeholder="Nombre" required>
+            <input type="email" placeholder="Correo" required>
+            <br><br>
+            <button type="submit">Enviar</button>
+        </form>
+
+        <!-- TABLA -->
+        <h2 style="margin-top:30px;">Servicios Disponibles</h2>
+
+        <table>
+            <tr>
+                <th>Servicio</th>
+                <th>Estado</th>
+            </tr>
+            <tr>
+                <td>Servidor Web</td>
+                <td>✅ Activo</td>
+            </tr>
+            <tr>
+                <td>Base de Datos</td>
+                <td>✅ Activa</td>
+            </tr>
+            <tr>
+                <td>Almacenamiento Cloud</td>
+                <td>✅ Disponible</td>
+            </tr>
+        </table>
+
+        <!-- INFORMACIÓN DINÁMICA -->
         <p id="fecha"></p>
+
     </div>
 
     <script>
-        const fecha = new Date();
 
-        document.getElementById("fecha").innerHTML =
-            "Fecha y hora: " + fecha;
+        function actualizarHora(){
+            const fecha = new Date();
+
+            document.getElementById("fecha").innerHTML =
+            "🕒 Fecha y hora actual: " +
+            fecha.toLocaleString();
+        }
+
+        actualizarHora();
+
+        setInterval(actualizarHora, 1000);
+
     </script>
 
 </body>
